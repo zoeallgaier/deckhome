@@ -1,202 +1,145 @@
 /* Decky Home Cover Theme for CSS Loader */
-
-/* General reset and dark base */
-html, body, #app, #root, .main_page, .home_page, .home_root, .home_view, .content, .dashboard_root, .panel, .page_root {
-  background: #000 !important;
-  color: #f7f7f7 !important;
+:root {
+  --dhc-text: #ffffff;
+  --dhc-panel: rgba(0, 0, 0, 0.72);
+  --dhc-overlay: radial-gradient(circle at top left, rgba(0,0,0,0.00), rgba(0,0,0,0.72)), linear-gradient(135deg, rgba(0,0,0,0.18), rgba(0,0,0,0.86));
 }
 
-body {
+html, body, #app, #root, .GamepadMode, .gamepadpage_GamepadPage_2FqpD {
+  background: #000 !important;
+  color: var(--dhc-text) !important;
   overflow: hidden !important;
 }
 
-/* Hide all non-game homepage sections */
-.home_header,
-.home_banner,
-.home_subheader,
-.home_poster,
-.section_title,
-.section_header,
-.section_description,
-.tab_bar,
-.sidebar,
-.sidebar_panel,
-.top_bar,
-.top_panel,
-.bottom_bar,
-.footer,
-.search_bar,
-.search_widget,
-.navbar,
-.friends_list,
-.notifications_panel,
-.activity_feed,
-.recommendations_panel,
-.social_panel,
-.reward_panel,
-.carousel_header,
-.carousel_footer,
-.home_tile,
-.notificationtoasts.* {
+body {
+  min-height: 100vh !important;
+}
+
+/* Hide non-game Home sections */
+.gamepadhome_RecentSection_39tNv,
+.gamepadhome_RecentSection_39tNv *,
+.homestorecarousel_StoreCarouselCtn_3zVCV,
+.homestorecarousel_StoreCarouselCtn_3zVCV *,
+.recentlycompleted_RecentlyCompleted_3fDIR,
+.recentlycompleted_RecentlyCompleted_3fDIR *,
+.gamepadhomewhatsnew_EventPreviewOuterWrapper_10b1V,
+.gamepadhomewhatsnew_EventPreviewOuterWrapper_10b1V *,
+.gamepadhomewhatsnew_EventInfo_6TGe7,
+.gamepadhomewhatsnew_EventInfo_6TGe7 *,
+.gamepadhomewhatsnew_EventSummary_UE_Ms,
+.gamepadhomewhatsnew_EventSummary_UE_Ms *,
+.gamepadhomewhatsnew_EventImageWrapper_XLJ9p,
+.gamepadhomewhatsnew_EventImageWrapper_XLJ9p *,
+.gamepadhomerecentgames_RecentGamesHeader_35iRe,
+.gamepadhomerecentgames_RecentGamesHeader_35iRe *,
+.gamepadhome_TabbedContent_cE1Sa .gamepadtabbedpage_GamepadTabbedPage_3IBLc,
+.gamepadhome_TabbedContent_cE1Sa .gamepadtabbedpage_Tab_3eEbS,
+.gamepadhome_TabbedContent_cE1Sa .gamepadtabbedpage_Tab_3eEbS * {
   display: none !important;
 }
 
-/* Keep only core game listings and selected game preview */
-.home_content,
-.home_sections,
-.hub_home_page,
-.hub_row,
-.home_section,
-.game_list,
-.game_tiles,
-.game_grid,
-.game_preview,
-.selected_game,
-.selected_game_details,
-.game_details,
-.game_info,
-.title_container,
-.app_title,
-.apphub_AppName,
-.apphub_AppNameLarge,
-.game_title,
-.detail_title,
-.hero_title,
-.hero_subtitle,
-.game_meta,
-.game_description {
+/* Keep the game list visible */
+.gamepadhomerecentgames_RecentGamesInnerContainer_282X0,
+.gamepadhomerecentgames_RecentGamesInnerContainer_282X0 *,
+.basicgamecarousel_BasicGameCarousel_3MdH5,
+.basicgamecarousel_BasicGameCarousel_3MdH5 *,
+.basicgamecarousel_CarouselGameLabelWrapper_ZkD6W,
+.basicgamecarousel_CarouselGameLabelWrapper_ZkD6W *,
+.basicgamecarousel_CarouselGameLabel_3CKji,
+.basicgamecarousel_CarouselGameLabel_3CKji *,
+.appportrait_PortraitMessage_3gwMk,
+.appportrait_PortraitMessage_3gwMk *,
+.appportrait_Message_3CRLA,
+.appportrait_SubMessage_3DR9f {
   display: block !important;
-  opacity: 1 !important;
+  z-index: 10 !important;
 }
 
-/* Fullscreen game background from the selected hero image */
-.game_page_background,
-.details_large_background,
-.game_background,
-.hero_background,
-.background_image,
-.app_poster,
-.top_shelf_background,
-.game_preview_background,
-.selected_game_cover {
+/* Fullscreen cover art background */
+.RecentGamesBackgroundContainer,
+.RecentGamesBackgroundImages,
+.gamepadhomerecentgames_RecentGamesBackgroundContainer_QNkOt,
+.gamepadhomerecentgames_RecentGamesBackground_1SRox,
+.gamepadhomerecentgames_RecentGamesBackgroundImage_3Mp8R {
   position: fixed !important;
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  z-index: 0 !important;
   background-size: cover !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
-  filter: brightness(0.45) saturate(1.1) contrast(1.1) !important;
+  opacity: 1 !important;
+  z-index: 0 !important;
+  filter: brightness(0.35) saturate(1.05) contrast(1.08) !important;
 }
 
-/* Overlay and blur on the background for better legibility */
+.RecentGamesBackgroundContainer > * {
+  display: none !important;
+}
+
+/* Overlay for legibility */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
-  background: radial-gradient(circle at top left, rgba(0,0,0,0) 24%, rgba(0,0,0,0.68) 65%), linear-gradient(135deg, rgba(0,0,0,0.18), rgba(0,0,0,0.86));
+  z-index: 5;
+  background: var(--dhc-overlay);
 }
 
-/* Corner title/info panel */
-.app_title,
-.apphub_AppName,
-.game_title,
-.detail_title,
-.hero_title,
-.title_container,
-.selected_game_details,
-.game_details,
-.game_info {
+/* Floating title panel */
+.basicgamecarousel_CarouselGameLabelWrapper_ZkD6W,
+.basicgamecarousel_CarouselGameLabel_3CKji,
+.appportrait_PortraitMessage_3gwMk,
+.appportrait_Message_3CRLA,
+.appportrait_SubMessage_3DR9f {
   position: fixed !important;
-  top: 3rem !important;
-  left: 2rem !important;
-  z-index: 10 !important;
-  max-width: 58vw !important;
-  color: #fff !important;
-  text-shadow: 0 0 30px rgba(0,0,0,0.95) !important;
-}
-
-/* Info block styling */
-.selected_game_details,
-.game_details,
-.game_info,
-.game_meta,
-.game_description {
-  bottom: 2rem !important;
+  top: 2rem !important;
   left: 2rem !important;
   right: auto !important;
-  width: min(46vw, 78vw) !important;
-  padding: 1.2rem 1.4rem !important;
-  background: rgba(4, 4, 4, 0.66) !important;
-  border: 1px solid rgba(255,255,255,0.09) !important;
-  border-radius: 24px !important;
+  max-width: min(48vw, 72vw) !important;
+  margin: 0 !important;
+  padding: 1.3rem 1.4rem !important;
+  background: var(--dhc-panel) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 28px !important;
   backdrop-filter: blur(18px) !important;
-  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.45) !important;
-  color: #edf2ff !important;
+  box-shadow: 0 35px 90px rgba(0, 0, 0, 0.55) !important;
+  color: var(--dhc-text) !important;
+  text-shadow: 0 0 24px rgba(0, 0, 0, 0.95) !important;
 }
 
-/* Keep the selected game row visible while hiding extra clutter */
-.home_section,
-.hub_row,
-.game_list,
-.game_tiles,
-.game_grid {
+.basicgamecarousel_CarouselGameLabel_3CKji > .appportrait_PortraitMessage_3gwMk {
+  overflow: visible !important;
+  width: auto !important;
+}
+
+/* Keep the carousel visible and centered on top of the background */
+.gamepadhomerecentgames_RecentGamesInnerContainer_282X0 {
   position: relative !important;
-  z-index: 5 !important;
-}
-
-/* Make large game artwork the visual focus */
-.game_tile,
-.carousel_item,
-.grid_item,
-.app_item,
-.game_card,
-.hero_cover,
-.cover_art,
-.preview_art,
-.big_poster {
-  opacity: 1 !important;
-}
-
-/* Optional wide mode for the game list if needed */
-.home_section {
+  z-index: 10 !important;
+  padding-top: 18rem !important;
+  margin: 0 auto !important;
   max-width: 100% !important;
-  padding: 0 1.5rem 1rem !important;
 }
 
-/* Hide stray dim or overlay panels */
-.overlay_panel,
-.dialogue,
-.popup,
-.modal,
-.hud,
-.notificationtoasts,
-.tooltip,
-.toast,
-.promoted,
-.banner {
-  display: none !important;
+.basicgamecarousel_BasicGameCarousel_3MdH5 {
+  position: relative !important;
+  z-index: 10 !important;
+  margin: 0 auto !important;
 }
 
-/* Reduce visual noise from remaining text */
-span,
-p,
-strong,
-label,
-.title,
-.subtitle,
-.game_text,
-.meta_text {
-  color: #f4f4f4 !important;
+/* Force game card art to fill its area */
+._1HIFNGSxh4-jOhPiDynR4C,
+._1qOWMo-qOzCUkMGY4f_EP5,
+.basicgamecarousel_BasicGameCarouselItem_3YYQ9 .basicgamecarousel_TextBoxCarouselContents_3bvCH {
+  width: 100% !important;
 }
 
-/* Force any unknown game background images to fill the screen */
-div[style*="background-image"],
-img[src*=".jpg"],
-img[src*=".png"],
-img[src*=".webp"] {
-  object-fit: cover !important;
+/* Text styling fallback */
+.appportrait_Message_3CRLA,
+.appportrait_SubMessage_3DR9f,
+.appportrait_PortraitMessage_3gwMk,
+.basicgamecarousel_CarouselGameLabel_3CKji {
+  color: var(--dhc-text) !important;
 }
