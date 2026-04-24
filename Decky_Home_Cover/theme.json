@@ -1,0 +1,13 @@
+{
+  "name": "Decky Home Cover",
+  "display_name": "Decky Home Cover",
+  "author": "DeckyThemeBuilder",
+  "version": "v1.0",
+  "description": "Minimal Decky home screen with only games shown, using the selected cover art as a fullscreen background and title/info in the corner.",
+  "target": "Home",
+  "manifest_version": 9,
+  "flags": ["REQUIRE_NAV_PATCH"],
+  "inject": {
+    "shared.css": ["bigpicture"]
+  }
+}

@@ -1,0 +1,202 @@
+/* Decky Home Cover Theme for CSS Loader */
+
+/* General reset and dark base */
+html, body, #app, #root, .main_page, .home_page, .home_root, .home_view, .content, .dashboard_root, .panel, .page_root {
+  background: #000 !important;
+  color: #f7f7f7 !important;
+}
+
+body {
+  overflow: hidden !important;
+}
+
+/* Hide all non-game homepage sections */
+.home_header,
+.home_banner,
+.home_subheader,
+.home_poster,
+.section_title,
+.section_header,
+.section_description,
+.tab_bar,
+.sidebar,
+.sidebar_panel,
+.top_bar,
+.top_panel,
+.bottom_bar,
+.footer,
+.search_bar,
+.search_widget,
+.navbar,
+.friends_list,
+.notifications_panel,
+.activity_feed,
+.recommendations_panel,
+.social_panel,
+.reward_panel,
+.carousel_header,
+.carousel_footer,
+.home_tile,
+.notificationtoasts.* {
+  display: none !important;
+}
+
+/* Keep only core game listings and selected game preview */
+.home_content,
+.home_sections,
+.hub_home_page,
+.hub_row,
+.home_section,
+.game_list,
+.game_tiles,
+.game_grid,
+.game_preview,
+.selected_game,
+.selected_game_details,
+.game_details,
+.game_info,
+.title_container,
+.app_title,
+.apphub_AppName,
+.apphub_AppNameLarge,
+.game_title,
+.detail_title,
+.hero_title,
+.hero_subtitle,
+.game_meta,
+.game_description {
+  display: block !important;
+  opacity: 1 !important;
+}
+
+/* Fullscreen game background from the selected hero image */
+.game_page_background,
+.details_large_background,
+.game_background,
+.hero_background,
+.background_image,
+.app_poster,
+.top_shelf_background,
+.game_preview_background,
+.selected_game_cover {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0 !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  filter: brightness(0.45) saturate(1.1) contrast(1.1) !important;
+}
+
+/* Overlay and blur on the background for better legibility */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle at top left, rgba(0,0,0,0) 24%, rgba(0,0,0,0.68) 65%), linear-gradient(135deg, rgba(0,0,0,0.18), rgba(0,0,0,0.86));
+}
+
+/* Corner title/info panel */
+.app_title,
+.apphub_AppName,
+.game_title,
+.detail_title,
+.hero_title,
+.title_container,
+.selected_game_details,
+.game_details,
+.game_info {
+  position: fixed !important;
+  top: 3rem !important;
+  left: 2rem !important;
+  z-index: 10 !important;
+  max-width: 58vw !important;
+  color: #fff !important;
+  text-shadow: 0 0 30px rgba(0,0,0,0.95) !important;
+}
+
+/* Info block styling */
+.selected_game_details,
+.game_details,
+.game_info,
+.game_meta,
+.game_description {
+  bottom: 2rem !important;
+  left: 2rem !important;
+  right: auto !important;
+  width: min(46vw, 78vw) !important;
+  padding: 1.2rem 1.4rem !important;
+  background: rgba(4, 4, 4, 0.66) !important;
+  border: 1px solid rgba(255,255,255,0.09) !important;
+  border-radius: 24px !important;
+  backdrop-filter: blur(18px) !important;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.45) !important;
+  color: #edf2ff !important;
+}
+
+/* Keep the selected game row visible while hiding extra clutter */
+.home_section,
+.hub_row,
+.game_list,
+.game_tiles,
+.game_grid {
+  position: relative !important;
+  z-index: 5 !important;
+}
+
+/* Make large game artwork the visual focus */
+.game_tile,
+.carousel_item,
+.grid_item,
+.app_item,
+.game_card,
+.hero_cover,
+.cover_art,
+.preview_art,
+.big_poster {
+  opacity: 1 !important;
+}
+
+/* Optional wide mode for the game list if needed */
+.home_section {
+  max-width: 100% !important;
+  padding: 0 1.5rem 1rem !important;
+}
+
+/* Hide stray dim or overlay panels */
+.overlay_panel,
+.dialogue,
+.popup,
+.modal,
+.hud,
+.notificationtoasts,
+.tooltip,
+.toast,
+.promoted,
+.banner {
+  display: none !important;
+}
+
+/* Reduce visual noise from remaining text */
+span,
+p,
+strong,
+label,
+.title,
+.subtitle,
+.game_text,
+.meta_text {
+  color: #f4f4f4 !important;
+}
+
+/* Force any unknown game background images to fill the screen */
+div[style*="background-image"],
+img[src*=".jpg"],
+img[src*=".png"],
+img[src*=".webp"] {
+  object-fit: cover !important;
+}
